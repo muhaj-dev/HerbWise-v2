@@ -19,3 +19,8 @@ build/
 next-env.d.ts
 .gemini/
 .agent/
+
+node_modules/
+.next/
+dist/
+build/
