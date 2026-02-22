@@ -12,11 +12,11 @@ interface SearchBarProps extends InputHTMLAttributes<HTMLInputElement> {
 export function SearchBar({ containerClassName, className, ...props }: SearchBarProps) {
   return (
     <div className={cn("relative", containerClassName)}>
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-dark-500" />
+      <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
       <input
         type="text"
         className={cn(
-          "w-full rounded-lg border border-surface-border bg-surface-light pl-11 pr-4 py-3 text-sm text-white placeholder:text-dark-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/50 transition-colors",
+          "w-full rounded-lg border border-surface-border bg-surface-light pl-11 pr-4 py-3 text-sm text-foreground placeholder:text-muted/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/50 transition-colors",
           className
         )}
         {...props}

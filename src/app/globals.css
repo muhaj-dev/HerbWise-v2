@@ -2,6 +2,8 @@
 
 @theme {
   --font-sans: "Manrope", system-ui, sans-serif;
+  
+  /* Brand Colors */
   --color-primary: #13ec37;
   --color-primary-50: #edfff1;
   --color-primary-100: #d5ffe0;
@@ -14,22 +16,40 @@
   --color-primary-800: #0e7120;
   --color-primary-900: #0e5d1e;
   --color-primary-950: #01340d;
-  --color-dark: #0a0a0a;
-  --color-dark-50: #f6f6f6;
-  --color-dark-100: #e7e7e7;
-  --color-dark-200: #d1d1d1;
-  --color-dark-300: #b0b0b0;
-  --color-dark-400: #888888;
-  --color-dark-500: #6d6d6d;
-  --color-dark-600: #5d5d5d;
-  --color-dark-700: #4f4f4f;
-  --color-dark-800: #454545;
-  --color-dark-900: #3d3d3d;
-  --color-dark-950: #1a1a1a;
-  --color-surface: #111111;
-  --color-surface-light: #1a1a1a;
-  --color-surface-lighter: #222222;
-  --color-surface-border: #2a2a2a;
+
+  /* Semantic Theme Variables */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-surface-lighter: var(--surface-lighter);
+  --color-surface-border: var(--surface-border);
+  --color-muted: var(--muted);
+}
+
+:root {
+  /* Light Theme (Default/Public) */
+  --background: #ffffff;
+  --foreground: #111827; /* gray-900 */
+  --surface: #f9fafb; /* gray-50 */
+  --surface-light: #f3f4f6; /* gray-100 */
+  --surface-lighter: #e5e7eb; /* gray-200 */
+  --surface-border: #e5e7eb; /* gray-200 */
+  --muted: #6b7280; /* gray-500 */
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+  /* Dark Theme (Admin) */
+  --background: #0a0a0a;
+  --foreground: #f6f6f6;
+  --surface: #111111;
+  --surface-light: #1a1a1a;
+  --surface-lighter: #222222;
+  --surface-border: #2a2a2a;
+  --muted: #888888;
 }
 
 @layer base {
@@ -38,34 +58,33 @@
   }
 
   body {
-    background-color: var(--color-dark);
-    color: var(--color-dark-100);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    color: #ffffff;
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-foreground);
     font-weight: 700;
   }
 }
 
 @layer components {
   .glass-card {
+    background: var(--color-surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-surface-border);
+    border-radius: 8px;
+  }
+
+  .dark .glass-card {
     background: linear-gradient(
       135deg,
       rgba(26, 26, 26, 0.8),
       rgba(17, 17, 17, 0.6)
     );
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--color-surface-border);
-    border-radius: 8px;
   }
 
   .glow-green {
@@ -89,6 +108,10 @@
 
   .hover-lift:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow);
+  }
+
+  .dark .hover-lift:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
   }
 }

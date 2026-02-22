@@ -14,15 +14,15 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cn(
           "inline-flex items-center justify-center gap-2 font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed",
           {
-            "bg-primary text-dark-950 hover:bg-primary-400 shadow-lg shadow-primary/20":
+            "bg-primary text-black hover:bg-primary-400 shadow-lg shadow-primary/20":
               variant === "primary",
-            "bg-surface-lighter text-dark-100 hover:bg-surface-border border border-surface-border":
+            "bg-surface-lighter text-foreground hover:bg-surface-border border border-surface-border":
               variant === "secondary",
-            "text-dark-300 hover:text-white hover:bg-surface-light":
+            "text-muted hover:text-foreground hover:bg-surface-light":
               variant === "ghost",
-            "border border-surface-border text-dark-100 hover:bg-surface-light hover:border-dark-400":
+            "border border-surface-border text-foreground hover:bg-surface-light hover:border-muted":
               variant === "outline",
-            "bg-red-600/20 text-red-400 hover:bg-red-600/30 border border-red-600/30":
+            "bg-red-600/20 text-red-500 hover:bg-red-600/30 border border-red-600/30":
               variant === "danger",
           },
           {

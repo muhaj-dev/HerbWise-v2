@@ -20,14 +20,14 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-surface-border bg-dark/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-surface-border bg-background/80 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           <div className="rounded-lg bg-primary/10 p-2 group-hover:bg-primary/20 transition-colors">
             <Leaf className="h-5 w-5 text-primary" />
           </div>
-          <span className="text-xl font-bold text-white">
+          <span className="text-xl font-bold text-foreground">
             Herbal<span className="text-primary">Wisdom</span>
           </span>
         </Link>
@@ -40,7 +40,7 @@ export function Navbar() {
               href={link.href}
               className={cn(
                 "text-sm font-medium transition-colors hover:text-primary",
-                pathname === link.href ? "text-primary" : "text-dark-300"
+                pathname === link.href ? "text-primary" : "text-muted"
               )}
             >
               {link.label}
@@ -62,7 +62,7 @@ export function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-dark-300 hover:text-white"
+          className="md:hidden text-muted hover:text-foreground"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -71,7 +71,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-surface-border bg-dark px-6 py-4 space-y-3">
+        <div className="md:hidden border-t border-surface-border bg-background px-6 py-4 space-y-3">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -79,7 +79,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className={cn(
                 "block py-2 text-sm font-medium transition-colors",
-                pathname === link.href ? "text-primary" : "text-dark-300"
+                pathname === link.href ? "text-primary" : "text-muted"
               )}
             >
               {link.label}

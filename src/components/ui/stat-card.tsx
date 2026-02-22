@@ -15,8 +15,8 @@ export function StatCard({ title, value, icon: Icon, trend, trendUp, className }
     <div className={cn("rounded-lg border border-surface-border bg-surface p-6", className)}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-dark-400">{title}</p>
-          <p className="mt-2 text-3xl font-bold text-white">{value}</p>
+          <p className="text-sm text-muted">{title}</p>
+          <p className="mt-2 text-3xl font-bold text-foreground">{value}</p>
           {trend && (
             <p
               className={cn(

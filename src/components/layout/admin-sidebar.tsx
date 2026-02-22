@@ -33,8 +33,8 @@ export function AdminSidebar() {
           <Leaf className="h-5 w-5 text-primary" />
         </div>
         <div>
-          <span className="text-lg font-bold text-white">HerbalAdmin</span>
-          <p className="text-xs text-dark-500">Manage Platform</p>
+          <span className="text-lg font-bold text-foreground">HerbalAdmin</span>
+          <p className="text-xs text-muted">Manage Platform</p>
         </div>
       </div>
 
@@ -54,7 +54,7 @@ export function AdminSidebar() {
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
                 isActive
                   ? "bg-primary/10 text-primary"
-                  : "text-dark-400 hover:text-white hover:bg-surface-light"
+                  : "text-muted hover:text-foreground hover:bg-surface-light"
               )}
             >
               <link.icon className="h-4 w-4" />
@@ -71,11 +71,11 @@ export function AdminSidebar() {
             <span className="text-sm font-bold text-primary">DG</span>
           </div>
           <div>
-            <p className="text-sm font-medium text-white">Dr. Green</p>
-            <p className="text-xs text-dark-500">Super Admin</p>
+            <p className="text-sm font-medium text-foreground">Dr. Green</p>
+            <p className="text-xs text-muted">Super Admin</p>
           </div>
         </div>
-        <button className="flex items-center gap-2 w-full rounded-lg px-3 py-2 text-sm text-dark-400 hover:text-red-400 hover:bg-red-500/10 transition-colors">
+        <button className="flex items-center gap-2 w-full rounded-lg px-3 py-2 text-sm text-muted hover:text-red-400 hover:bg-red-500/10 transition-colors">
           <LogOut className="h-4 w-4" />
           Sign Out
         </button>
