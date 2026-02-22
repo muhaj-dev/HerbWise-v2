@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Herbal Admin - Add New Disease</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-dark": "#1a3320",
+                        "surface-dark-hover": "#234829",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #112214; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #234829; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #32673b; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex overflow-hidden">
+<aside class="w-64 flex-shrink-0 hidden lg:flex flex-col border-r border-surface-dark-hover bg-[#112214]">
+<div class="h-full flex flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex gap-3 items-center px-2">
+<div class="relative flex items-center justify-center w-10 h-10 rounded-full bg-surface-dark-hover overflow-hidden">
+<span class="material-symbols-outlined text-primary text-2xl">eco</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-normal">Herbal Admin</h1>
+<p class="text-primary/70 text-xs font-normal leading-normal">Manage Platform</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-dark-hover text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">coronavirus</span>
+<span class="text-sm font-medium">Diseases</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">science</span>
+<span class="text-sm font-medium">Remedies</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-surface-dark-hover">
+<div class="flex items-center gap-3 px-2">
+<img alt="Admin Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz6b5gX1rEfBqxEDcB-NoapXL_fJ0K0zNwkSPCK_MNJn4DXWOJG7uxmw2na8z-Ak6z5DEgSmSXJgHzWhZUYnLGlvs54NZUi6kFIJKCp5Lj1YKw-ELFyTPZCRCBsmkr1-S7CVu5Fkf-CY8hSDJOz42dN8kBVhhC2mpTDC6YmDSzWa4dASd36ckBGkZxwP-Uw_KQZy1RkNXSdyfqZcrJk5H32RjnbPBS2e2vS3yQzr3gcy2l4i_9qa0HjxKz7rneZcwERvjsu-f54vo"/>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Alex Morgan</span>
+<span class="text-xs text-slate-400">Super Admin</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-y-auto relative scroll-smooth">
+<header class="lg:hidden flex items-center justify-between p-4 bg-[#112214] border-b border-surface-dark-hover sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">eco</span>
+<span class="font-bold text-white">Herbal Admin</span>
+</div>
+<button class="text-white p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="hidden lg:flex items-center justify-between px-8 py-5 sticky top-0 bg-background-dark/95 backdrop-blur-sm z-10 border-b border-surface-dark-hover">
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-2xl font-bold text-white tracking-tight">Add New Disease</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-white font-medium px-4 py-2">Cancel</button>
+<button class="bg-primary hover:bg-primary/90 text-[#102213] font-bold py-2 px-6 rounded-full shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">publish</span>
+                    Publish Disease
+                </button>
+</div>
+</div>
+<div class="p-4 lg:p-8 max-w-[1400px] mx-auto w-full">
+<form class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 flex flex-col gap-8">
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-6">
+<h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                            Basic Information
+                        </h3>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-slate-300 mb-2" for="disease-name">Disease Name</label>
+<input class="w-full bg-[#112214] border border-surface-dark-hover rounded-lg px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="disease-name" placeholder="e.g. Chronic Bronchitis" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-slate-300 mb-2" for="category">Category</label>
+<div class="relative">
+<select class="w-full bg-[#112214] border border-surface-dark-hover rounded-lg px-4 py-3 text-white appearance-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all cursor-pointer" id="category">
+<option value="">Select Category</option>
+<option value="respiratory">Respiratory System</option>
+<option value="digestive">Digestive System</option>
+<option value="nervous">Nervous System</option>
+<option value="cardiovascular">Cardiovascular</option>
+<option value="skin">Skin Conditions</option>
+<option value="musculoskeletal">Musculoskeletal</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-300 mb-2" for="scientific-name">Scientific/Medical Name</label>
+<input class="w-full bg-[#112214] border border-surface-dark-hover rounded-lg px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="scientific-name" placeholder="e.g. Bronchitis chronica" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-300 mb-2">Common Symptoms</label>
+<div class="bg-[#112214] border border-surface-dark-hover rounded-lg p-3 min-h-[100px]">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="bg-surface-dark-hover text-slate-200 text-xs font-medium px-2.5 py-1 rounded-md flex items-center gap-1">
+                                            Cough
+                                            <button class="hover:text-red-400" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="bg-surface-dark-hover text-slate-200 text-xs font-medium px-2.5 py-1 rounded-md flex items-center gap-1">
+                                            Fatigue
+                                            <button class="hover:text-red-400" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="bg-surface-dark-hover text-slate-200 text-xs font-medium px-2.5 py-1 rounded-md flex items-center gap-1">
+                                            Shortness of breath
+                                            <button class="hover:text-red-400" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+</div>
+<input class="w-full bg-transparent border-none p-0 text-white placeholder-slate-600 focus:ring-0 text-sm" placeholder="Type a symptom and press Enter..." type="text"/>
+</div>
+<p class="text-xs text-slate-500 mt-2">Press Enter to add multiple symptoms.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-6 flex-1">
+<h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                            Detailed Description
+                        </h3>
+<div class="border border-surface-dark-hover rounded-t-lg bg-[#112214] p-2 flex gap-1 border-b-0">
+<button class="p-1.5 text-slate-400 hover:text-white hover:bg-surface-dark rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="p-1.5 text-slate-400 hover:text-white hover:bg-surface-dark rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="p-1.5 text-slate-400 hover:text-white hover:bg-surface-dark rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">format_underlined</span></button>
+<div class="w-px h-6 bg-surface-dark-hover mx-1 self-center"></div>
+<button class="p-1.5 text-slate-400 hover:text-white hover:bg-surface-dark rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<button class="p-1.5 text-slate-400 hover:text-white hover:bg-surface-dark rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">format_list_numbered</span></button>
+<div class="w-px h-6 bg-surface-dark-hover mx-1 self-center"></div>
+<button class="p-1.5 text-slate-400 hover:text-white hover:bg-surface-dark rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">link</span></button>
+<button class="p-1.5 text-slate-400 hover:text-white hover:bg-surface-dark rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">image</span></button>
+</div>
+<textarea class="w-full bg-[#112214] border border-surface-dark-hover rounded-b-lg p-4 text-white placeholder-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all min-h-[300px] font-body" placeholder="Write a comprehensive description about the disease, its origins, and general impact on health..."></textarea>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-6 sticky top-28">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">medication</span>
+                                Link Remedies
+                            </h3>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded-full">2 Selected</span>
+</div>
+<div class="relative group mb-4">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500 group-focus-within:text-primary transition-colors text-[20px]">search</span>
+<input class="w-full bg-[#112214] border border-surface-dark-hover text-sm rounded-lg pl-10 pr-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all" placeholder="Search herbal remedies..." type="text"/>
+</div>
+<div class="space-y-3 mb-6">
+<p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Selected Remedies</p>
+<div class="flex items-center justify-between bg-[#112214] p-3 rounded-lg border border-primary/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-dark-hover flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">spa</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Echinacea</p>
+<p class="text-xs text-slate-400">Immune Support</p>
+</div>
+</div>
+<button class="text-slate-500 hover:text-red-400 transition-colors" type="button">
+<span class="material-symbols-outlined">remove_circle</span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-[#112214] p-3 rounded-lg border border-primary/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-dark-hover flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">local_florist</span>
+</div>
+<div>
+<p class="text-sm font-bold text-white">Ginger Root</p>
+<p class="text-xs text-slate-400">Anti-inflammatory</p>
+</div>
+</div>
+<button class="text-slate-500 hover:text-red-400 transition-colors" type="button">
+<span class="material-symbols-outlined">remove_circle</span>
+</button>
+</div>
+</div>
+<div class="h-px bg-surface-dark-hover w-full my-4"></div>
+<div class="space-y-3">
+<p class="text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Suggested Remedies</p>
+<div class="flex items-center justify-between p-2 hover:bg-[#112214] rounded-lg transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-dark-hover group-hover:bg-surface-dark text-slate-400 group-hover:text-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">grass</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-300 group-hover:text-white">Peppermint</p>
+<p class="text-xs text-slate-500">Respiratory</p>
+</div>
+</div>
+<button class="text-slate-500 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-2 hover:bg-[#112214] rounded-lg transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-dark-hover group-hover:bg-surface-dark text-slate-400 group-hover:text-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">eco</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-300 group-hover:text-white">Thyme</p>
+<p class="text-xs text-slate-500">Antiseptic</p>
+</div>
+</div>
+<button class="text-slate-500 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-2 hover:bg-[#112214] rounded-lg transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-dark-hover group-hover:bg-surface-dark text-slate-400 group-hover:text-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">nutrition</span>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-300 group-hover:text-white">Licorice Root</p>
+<p class="text-xs text-slate-500">Soothing</p>
+</div>
+</div>
+<button class="text-slate-500 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-6">
+<h3 class="text-sm font-bold text-white mb-4 uppercase tracking-wider">Visibility</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-white">Status</p>
+<p class="text-xs text-slate-400">Visible to users</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-dark-hover peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-surface-dark-hover">
+<div>
+<p class="text-sm font-medium text-white">Featured</p>
+<p class="text-xs text-slate-400">Show on homepage</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-dark-hover peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</form>
+<footer class="mt-12 py-6 text-center text-slate-500 text-sm border-t border-surface-dark-hover">
+                © 2024 Herbal Admin Dashboard. All rights reserved.
+            </footer>
+</div>
+</main>
+
+</body></html>

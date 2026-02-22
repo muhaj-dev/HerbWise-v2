@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HerbalWisdom - Browse Health Conditions</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0fbd2c",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e1d",
+                        "text-main": "#0d1b10",
+                        "text-light": "#f6f8f6",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-text-light font-display min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center gap-2">
+<a class="flex items-center gap-2" href="#">
+<div class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">HerbalWisdom</h1>
+</a>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-slate-700 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium text-primary dark:text-primary transition-colors" href="#">Browse Conditions</a>
+<a class="text-sm font-medium text-slate-700 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors" href="#">About Us</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center justify-center h-10 px-5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20">
+                    Consult an Expert
+                </button>
+<button class="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<section class="relative bg-surface-dark pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+<img alt="Botanical pattern background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPidraaHnbAATk7Qs0-w6WwtUy8txoLvCCjw08DeyWob3PdyfnwF9aJ7IVeGqvVh3JO7ktm1KuthEgrSIfgfTyjR7-x_Ap5tT8s839u4aOyve9iFdV8e0cuSGgcfAy6w5ah3Oe8JKhwQt2-U5JuyLZIx7UlHGroAviIZGAGxu-D8c_NaFt5RPvwSx1vC7jsyx7HRmMppauezfxXWY1lcv53-w62bDrqdroaaghFj0wAeCOSKQjbgUo0CBKO6yVTC4pSBLzTC5Fyok"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark via-surface-dark/80 to-transparent"></div>
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h1 class="text-3xl md:text-5xl font-bold text-white mb-6">Browse by Health Condition</h1>
+<p class="text-lg text-gray-300 max-w-2xl mx-auto mb-10">
+                Find natural remedies tailored to your specific health needs. Explore our comprehensive guide to traditional cures for common ailments.
+            </p>
+<div class="max-w-3xl mx-auto bg-white dark:bg-surface-light rounded-xl shadow-xl p-2 flex flex-col md:flex-row gap-2">
+<div class="flex-grow relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 group-focus-within:text-primary">search</span>
+</div>
+<input class="block w-full h-12 pl-10 pr-4 rounded-lg border-transparent bg-transparent focus:border-transparent focus:ring-0 text-slate-900 placeholder:text-slate-400" placeholder="Search conditions (e.g. Arthritis, Migraine)..." type="text"/>
+</div>
+<div class="md:w-px md:h-8 md:my-auto md:bg-gray-200"></div>
+<div class="relative min-w-[180px]">
+<select class="block w-full h-12 pl-3 pr-10 rounded-lg border-transparent bg-transparent focus:border-transparent focus:ring-0 text-slate-700 cursor-pointer font-medium">
+<option>All Categories</option>
+<option>Respiratory</option>
+<option>Digestive</option>
+<option>Musculoskeletal</option>
+<option>Mental Health</option>
+<option>Skin &amp; Beauty</option>
+</select>
+</div>
+<button class="h-12 px-8 rounded-lg bg-primary text-white font-bold hover:bg-primary/90 transition-colors shadow-md">
+                    Search
+                </button>
+</div>
+<div class="mt-6 flex flex-wrap justify-center gap-2">
+<span class="text-xs text-gray-400 uppercase tracking-wider font-semibold mr-2 py-1">Popular:</span>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-sm text-gray-200 border border-white/10 transition-colors" href="#">Insomnia</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-sm text-gray-200 border border-white/10 transition-colors" href="#">Anxiety</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-sm text-gray-200 border border-white/10 transition-colors" href="#">Immunity</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-sm text-gray-200 border border-white/10 transition-colors" href="#">Digestion</a>
+</div>
+</div>
+</section>
+<section class="py-16 px-4 bg-background-light dark:bg-background-dark">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">All Conditions</h2>
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span>Sort by:</span>
+<select class="bg-transparent border-none font-bold text-slate-700 dark:text-slate-300 focus:ring-0 cursor-pointer p-0">
+<option>A-Z</option>
+<option>Popularity</option>
+<option>Newest</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">accessibility_new</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Musculoskeletal</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Arthritis</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        Inflammation of joints causing pain and stiffness. Traditional herbs focus on reducing inflammation and improving mobility.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Ginger" class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEcWivAh5NgmPtC3SfYgNHgLqku-7_PneOYfd592lXgGruysqiXuKssrJSddeFOZwjQSk8-9p-9mOyiziGTJ46P0YNl7sZ1PVmie6JKcWJOJrW6TsTgAGxDhqA-PxLiYBSYFwhER2Ny5JdNmohPuNEEwnp32HDvIpiX-HDljL6zkbmvqyBgX4S8QhdMfz9RPSDMtPU906KywautmIcc_uO63ZHRD4R2a7WCrmt0X-ve9CpEihsTRNqrrfs5pSuAN_SVL3XrX_e4fA"/>
+<img alt="Herb" class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjFY5PiLn-5inZKi1Anb0grDpc3_5MXb9ulD8wyyw2UbeyBH69AfJ7clU0jiadUCHzHSxAWzZ5r08npLoHLUVhN6raCWACTjGFW6O1I5n953w5jgqzZQhD_TVg2ojmgfih0-cCNml6gq2giPxcQIlofftFnYZR6nNIHUv_0kVlyxb-q_8e45rXimZ7lQ5pB3AgHUnARgyDO2rxA7M_GSmKA6D2pAmINzsYt6ySG0UbiCETH9txSIQMMkBPdR3cH2GiIzdxvSJ5pUg"/>
+</div>
+<span class="text-xs text-slate-500 font-medium">+5 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">bedtime</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Sleep</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Insomnia</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        Difficulty falling or staying asleep. Calming botanicals can help regulate sleep cycles and promote deep relaxation.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Lavender" class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOOn-JJcKUI5gDC9PUjbE--G1WhDYrcivi32TqdY2XMuacnndgpuQ1pV8TbLeCTzZ5pLc7r4MZFaHrOJvvEhBRWO1nIUOXfJYeBqZYu_6WUIsM-XRMOrJptecycLIMpRnSfpJeY5zIcYjgmVqVbbG0Npz_ps2c3MfmdsoynuLGLgYUTonbzs_Js3nV0OG_PRLCZpMCp_kjCvtMLjtq-uPCxMt9Ego2dA1U8igTqHiWnQ7MLVK23ZtU8JQq3VIDL93GmVsQQRVfC-o"/>
+</div>
+<span class="text-xs text-slate-500 font-medium">+3 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">thermometer</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Respiratory</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Common Cold</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        Viral infection affecting nose and throat. Immune-boosting herbs can reduce severity and duration of symptoms.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Echinacea" class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjFY5PiLn-5inZKi1Anb0grDpc3_5MXb9ulD8wyyw2UbeyBH69AfJ7clU0jiadUCHzHSxAWzZ5r08npLoHLUVhN6raCWACTjGFW6O1I5n953w5jgqzZQhD_TVg2ojmgfih0-cCNml6gq2giPxcQIlofftFnYZR6nNIHUv_0kVlyxb-q_8e45rXimZ7lQ5pB3AgHUnARgyDO2rxA7M_GSmKA6D2pAmINzsYt6ySG0UbiCETH9txSIQMMkBPdR3cH2GiIzdxvSJ5pUg"/>
+</div>
+<span class="text-xs text-slate-500 font-medium">+8 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Mental Health</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Anxiety</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        Feelings of worry or fear. Adaptogens and nervine herbs help the nervous system cope with stress.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark bg-gray-300 dark:bg-gray-600"></div>
+</div>
+<span class="text-xs text-slate-500 font-medium">+6 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">dermatology</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Skin</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Eczema</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        Condition making skin itchy and inflamed. Anti-inflammatory topical and internal herbs can soothe flare-ups.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark bg-gray-200 dark:bg-gray-700"></div>
+</div>
+<span class="text-xs text-slate-500 font-medium">+4 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Cardiovascular</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Hypertension</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        High blood pressure. Certain herbs may help relax blood vessels and manage stress levels naturally.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark bg-gray-200 dark:bg-gray-700"></div>
+<div class="h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark bg-gray-300 dark:bg-gray-600"></div>
+</div>
+<span class="text-xs text-slate-500 font-medium">+2 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">gastroenterology</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Digestive</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Indigestion</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        Discomfort in the stomach. Bitter herbs and carminatives help stimulate digestion and relieve gas.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Ginger" class="inline-block h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEcWivAh5NgmPtC3SfYgNHgLqku-7_PneOYfd592lXgGruysqiXuKssrJSddeFOZwjQSk8-9p-9mOyiziGTJ46P0YNl7sZ1PVmie6JKcWJOJrW6TsTgAGxDhqA-PxLiYBSYFwhER2Ny5JdNmohPuNEEwnp32HDvIpiX-HDljL6zkbmvqyBgX4S8QhdMfz9RPSDMtPU906KywautmIcc_uO63ZHRD4R2a7WCrmt0X-ve9CpEihsTRNqrrfs5pSuAN_SVL3XrX_e4fA"/>
+</div>
+<span class="text-xs text-slate-500 font-medium">+9 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-lg hover:border-primary/30 transition-all group flex flex-col h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">neurology</span>
+</div>
+<span class="px-2 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">Pain</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-primary transition-colors">Migraine</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
+                        Severe headaches often with nausea. Specific herbs are used to reduce frequency and intensity of attacks.
+                    </p>
+<div class="mt-auto">
+<div class="flex items-center gap-2 mb-4">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="h-6 w-6 rounded-full ring-2 ring-white dark:ring-surface-dark bg-gray-200 dark:bg-gray-700"></div>
+</div>
+<span class="text-xs text-slate-500 font-medium">+3 remedies</span>
+</div>
+<a class="block w-full py-2.5 text-center rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" href="#">
+                            View Remedies
+                        </a>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+<nav class="flex items-center gap-1">
+<a class="p-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</a>
+<a class="px-4 py-2 rounded-lg bg-primary text-white font-bold text-sm" href="#">1</a>
+<a class="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 text-slate-600 dark:text-slate-400 text-sm font-medium" href="#">2</a>
+<a class="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 text-slate-600 dark:text-slate-400 text-sm font-medium" href="#">3</a>
+<span class="px-2 text-slate-400">...</span>
+<a class="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 text-slate-600 dark:text-slate-400 text-sm font-medium" href="#">8</a>
+<a class="p-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</section>
+<section class="py-12 px-4 bg-primary/5 dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800">
+<div class="max-w-5xl mx-auto bg-white dark:bg-surface-dark rounded-2xl p-8 border border-gray-200 dark:border-gray-800 shadow-xl flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+<div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl">lightbulb</span>
+</div>
+<div class="text-center md:text-left flex-grow">
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">Can't find what you're looking for?</h3>
+<p class="text-slate-600 dark:text-slate-400">
+                    Our database of traditional wisdom is constantly expanding. You can browse our complete A-Z Herb Index or consult with a certified herbalist for personalized advice.
+                </p>
+</div>
+<div class="flex gap-3 flex-shrink-0">
+<button class="px-5 py-3 rounded-lg border border-gray-300 dark:border-gray-700 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    Browse Herb Index
+                </button>
+<button class="px-5 py-3 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold text-sm hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
+                    Ask an Expert
+                </button>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-white dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800 pt-12 pb-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-4">
+<div class="size-6 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<span class="text-lg font-bold text-slate-900 dark:text-slate-100">HerbalWisdom</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-4">
+                    Connecting you with nature's pharmacy. Discover holistic healing traditions backed by modern research.
+                </p>
+<div class="flex gap-4">
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">public</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a>
+<a class="text-slate-400 hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">rss_feed</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100 mb-4">Explore</h4>
+<ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary" href="#">Browse Herbs</a></li>
+<li><a class="hover:text-primary" href="#">Symptom Checker</a></li>
+<li><a class="hover:text-primary" href="#">Ayurveda</a></li>
+<li><a class="hover:text-primary" href="#">TCM</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100 mb-4">Company</h4>
+<ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary" href="#">About Us</a></li>
+<li><a class="hover:text-primary" href="#">Expert Board</a></li>
+<li><a class="hover:text-primary" href="#">Careers</a></li>
+<li><a class="hover:text-primary" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100 mb-4">Legal</h4>
+<ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary" href="#">Medical Disclaimer</a></li>
+<li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-slate-500 dark:text-slate-500 text-center md:text-left">
+                © 2024 HerbalWisdom Inc. All rights reserved.
+            </p>
+<p class="text-xs text-slate-400 dark:text-slate-600 text-center md:text-right max-w-md">
+                Disclaimer: Content is for informational purposes only and is not medical advice. Always consult a healthcare professional.
+            </p>
+</div>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Herbal Admin Dashboard - Disease Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-dark": "#1a3320", 
+                        "surface-dark-hover": "#234829",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #112214; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #234829; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #32673b; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex overflow-hidden">
+<aside class="w-64 flex-shrink-0 hidden lg:flex flex-col border-r border-surface-dark-hover bg-[#112214]">
+<div class="h-full flex flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex gap-3 items-center px-2">
+<div class="relative flex items-center justify-center w-10 h-10 rounded-full bg-surface-dark-hover overflow-hidden">
+<span class="material-symbols-outlined text-primary text-2xl">eco</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-normal">Herbal Admin</h1>
+<p class="text-primary/70 text-xs font-normal leading-normal">Manage Platform</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-dark-hover text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">coronavirus</span>
+<span class="text-sm font-medium">Diseases</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">science</span>
+<span class="text-sm font-medium">Remedies</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-dark-hover/50 text-slate-300 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-surface-dark-hover">
+<div class="flex items-center gap-3 px-2">
+<img alt="Admin Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz6b5gX1rEfBqxEDcB-NoapXL_fJ0K0zNwkSPCK_MNJn4DXWOJG7uxmw2na8z-Ak6z5DEgSmSXJgHzWhZUYnLGlvs54NZUi6kFIJKCp5Lj1YKw-ELFyTPZCRCBsmkr1-S7CVu5Fkf-CY8hSDJOz42dN8kBVhhC2mpTDC6YmDSzWa4dASd36ckBGkZxwP-Uw_KQZy1RkNXSdyfqZcrJk5H32RjnbPBS2e2vS3yQzr3gcy2l4i_9qa0HjxKz7rneZcwERvjsu-f54vo"/>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Alex Morgan</span>
+<span class="text-xs text-slate-400">Super Admin</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-y-auto relative scroll-smooth">
+<header class="lg:hidden flex items-center justify-between p-4 bg-[#112214] border-b border-surface-dark-hover sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">eco</span>
+<span class="font-bold text-white">Herbal Admin</span>
+</div>
+<button class="text-white p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="hidden lg:flex items-center justify-between px-8 py-5 sticky top-0 bg-background-dark/95 backdrop-blur-sm z-10 border-b border-surface-dark-hover">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-8 h-8 rounded-full bg-surface-dark hover:bg-surface-dark-hover text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<nav aria-label="Breadcrumb" class="flex">
+<ol class="inline-flex items-center space-x-1 md:space-x-3">
+<li class="inline-flex items-center">
+<a class="inline-flex items-center text-sm font-medium text-slate-400 hover:text-white" href="#">
+                                Diseases
+                            </a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-slate-600 mx-1">chevron_right</span>
+<span class="text-sm font-medium text-white">Gingivitis</span>
+</div>
+</li>
+</ol>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors text-[20px]">search</span>
+<input class="bg-surface-dark border border-surface-dark-hover text-sm rounded-full pl-10 pr-4 py-2 text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary w-64 transition-all" placeholder="Search database..." type="text"/>
+</div>
+<button class="p-2 text-slate-400 hover:text-white relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+</button>
+</div>
+</div>
+<div class="p-4 lg:p-8 flex flex-col gap-8 max-w-[1200px] mx-auto w-full">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-6">
+<div class="w-24 h-24 rounded-2xl bg-surface-dark border border-surface-dark-hover flex items-center justify-center flex-shrink-0 overflow-hidden relative group">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAytdU6lp_-A9TVq2ZyiezEaEq13-vYHnquGdISMuDx8v15J7vsBYIw4dMlXLyapqIwnkUTMVq2PlXl5WoFJ8OZOnje1fd6P4yPTDc6a87AuFM0keqwaYNM9cA9lnr9iInVFGfcnbc0LIBUuD2coHQvDhReSQvY7-BV--HsTQXFfm1wMwI1KWrD7uFKxVuhvAlMOhd2sX8Ioy89crWZKYbfkFfdI1EZh03O845rCjbK0dyjCMEAmU-YphW-mq-DlOjFyRuy_Zk5I7Y'); filter: grayscale(50%) brightness(0.6);"></div>
+<span class="material-symbols-outlined text-4xl text-white z-10">dentistry</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="text-3xl font-bold text-white tracking-tight">Gingivitis</h2>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">Published</span>
+</div>
+<p class="text-slate-400 text-sm max-w-2xl">ID: #DIS-2024-042 • Last updated: 2 days ago by Admin</p>
+<div class="flex gap-4 mt-4">
+<div class="flex items-center gap-1.5 text-slate-400 text-xs">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                                2.4k Views
+                            </div>
+<div class="flex items-center gap-1.5 text-slate-400 text-xs">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+                                145 Saves
+                            </div>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-dark hover:bg-surface-dark-hover text-slate-300 hover:text-white text-sm font-medium transition-colors border border-surface-dark-hover flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                        History
+                    </button>
+<button class="px-5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-background-dark text-sm font-bold transition-colors flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                        Edit Entry
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 flex flex-col gap-8">
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-6">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                            Description
+                        </h3>
+<div class="prose prose-invert prose-sm max-w-none text-slate-300 leading-relaxed">
+<p>Gingivitis is a common and mild form of gum disease (periodontal disease) that causes irritation, redness and swelling (inflammation) of your gingiva, the part of your gum around the base of your teeth. It's important to take gingivitis seriously and treat it promptly. Gingivitis can lead to much more serious gum disease called periodontitis and tooth loss.</p>
+<br/>
+<p>The most common cause of gingivitis is poor oral hygiene. Good oral health habits, such as brushing at least twice a day, flossing daily and getting regular dental checkups, can help prevent and reverse gingivitis.</p>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-6">
+<h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-orange-400">sick</span>
+                            Symptoms
+                        </h3>
+<ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-dark-hover/30 border border-surface-dark-hover">
+<span class="material-symbols-outlined text-red-400 text-sm mt-0.5">circle</span>
+<span class="text-slate-300 text-sm">Swollen or puffy gums</span>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-dark-hover/30 border border-surface-dark-hover">
+<span class="material-symbols-outlined text-red-400 text-sm mt-0.5">circle</span>
+<span class="text-slate-300 text-sm">Dark red gums</span>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-dark-hover/30 border border-surface-dark-hover">
+<span class="material-symbols-outlined text-red-400 text-sm mt-0.5">circle</span>
+<span class="text-slate-300 text-sm">Gums that bleed easily when you brush or floss</span>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-dark-hover/30 border border-surface-dark-hover">
+<span class="material-symbols-outlined text-red-400 text-sm mt-0.5">circle</span>
+<span class="text-slate-300 text-sm">Bad breath</span>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-dark-hover/30 border border-surface-dark-hover">
+<span class="material-symbols-outlined text-red-400 text-sm mt-0.5">circle</span>
+<span class="text-slate-300 text-sm">Receding gums</span>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-dark-hover/30 border border-surface-dark-hover">
+<span class="material-symbols-outlined text-red-400 text-sm mt-0.5">circle</span>
+<span class="text-slate-300 text-sm">Tender gums</span>
+</li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">medication_liquid</span>
+                                Linked Remedies
+                            </h3>
+<button class="text-xs text-primary hover:text-primary/80 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                                Add Remedy
+                            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-3 flex gap-4 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-lg bg-surface-dark-hover overflow-hidden relative">
+<img alt="Sage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1hDAQu2hgiHQf7MC6gsnghTJD_vVyCzVBQVkE6I1JTKbuniPo881VvEeXUhAMUKCtqc-v9JcJXFQ7zU-Z0lByZcOpE_I8Y_O0EgmcM66_AmyUlyNOVMUaYFKotl4Nxclrw8VAPWSqJ59irK9Js64MvjCZ325CIH7CgMeAXwfEcwTkoVSxPSviUzeh_oA2sqNil7bCBSNHIPwu5syAFt374TBUepCZrB3_32SAqOIWWGN-J1P2upFij1j-5ocJj44PqWwxGgT6mzI"/>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-white text-base group-hover:text-primary transition-colors">Sage</h4>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Anti-inflammatory</span>
+</div>
+<p class="text-xs text-slate-400 mt-1 line-clamp-1">Effective for reducing gum inflammation and killing bacteria.</p>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-3 flex gap-4 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-lg bg-surface-dark-hover overflow-hidden relative">
+<img alt="Turmeric Paste" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEbFqtHKkdr1zY17c1eEc2clYZJKwpRl2qDWlCHwlMu3urcOZS4IdifAbfyRXKUEu01AdQYPRlJHNQ9ZSY5blv4hyDKZMAalxaxilmKkkYEkGZA69Gud6x8qjQyrPR4TEWlSQFwYt6UICA4K-TZSGudmZ49GTZoGkluiOAGm35WH__XaflxOx5HpXc8yu1kiWWzYH854OtE_LHI9RVpWYkGi_KDYWQdu3-ruDxzdVYFg_wFlEsyuf45R1YUbr2hSC6ZX8jdtm3q0Y"/>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-white text-base group-hover:text-primary transition-colors">Turmeric Paste</h4>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">Antioxidant</span>
+</div>
+<p class="text-xs text-slate-400 mt-1 line-clamp-1">Curcumin in turmeric has anti-inflammatory properties.</p>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-3 flex gap-4 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-lg bg-surface-dark-hover overflow-hidden relative">
+<img alt="Aloe Vera" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAytdU6lp_-A9TVq2ZyiezEaEq13-vYHnquGdISMuDx8v15J7vsBYIw4dMlXLyapqIwnkUTMVq2PlXl5WoFJ8OZOnje1fd6P4yPTDc6a87AuFM0keqwaYNM9cA9lnr9iInVFGfcnbc0LIBUuD2coHQvDhReSQvY7-BV--HsTQXFfm1wMwI1KWrD7uFKxVuhvAlMOhd2sX8Ioy89crWZKYbfkFfdI1EZh03O845rCjbK0dyjCMEAmU-YphW-mq-DlOjFyRuy_Zk5I7Y"/>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-white text-base group-hover:text-primary transition-colors">Aloe Vera</h4>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">Soothing</span>
+</div>
+<p class="text-xs text-slate-400 mt-1 line-clamp-1">Reduces bleeding and gum swelling.</p>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-3 flex gap-4 hover:border-primary/40 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-lg bg-surface-dark-hover overflow-hidden relative">
+<div class="w-full h-full flex items-center justify-center bg-slate-800">
+<span class="material-symbols-outlined text-slate-500">image</span>
+</div>
+</div>
+<div class="flex flex-col justify-center flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-white text-base group-hover:text-primary transition-colors">Salt Water</h4>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20">Antiseptic</span>
+</div>
+<p class="text-xs text-slate-400 mt-1 line-clamp-1">Simple rinse to soothe inflamed gums.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-5">
+<h4 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4">Metadata</h4>
+<div class="space-y-4">
+<div>
+<label class="text-xs text-slate-500 block mb-1">Status</label>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-sm text-white font-medium">Published</span>
+</div>
+</div>
+<div>
+<label class="text-xs text-slate-500 block mb-1">Created By</label>
+<div class="flex items-center gap-2">
+<img alt="Alex" class="w-6 h-6 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz6b5gX1rEfBqxEDcB-NoapXL_fJ0K0zNwkSPCK_MNJn4DXWOJG7uxmw2na8z-Ak6z5DEgSmSXJgHzWhZUYnLGlvs54NZUi6kFIJKCp5Lj1YKw-ELFyTPZCRCBsmkr1-S7CVu5Fkf-CY8hSDJOz42dN8kBVhhC2mpTDC6YmDSzWa4dASd36ckBGkZxwP-Uw_KQZy1RkNXSdyfqZcrJk5H32RjnbPBS2e2vS3yQzr3gcy2l4i_9qa0HjxKz7rneZcwERvjsu-f54vo"/>
+<span class="text-sm text-white">Alex Morgan</span>
+</div>
+</div>
+<div>
+<label class="text-xs text-slate-500 block mb-1">Creation Date</label>
+<span class="text-sm text-white font-mono">Oct 24, 2023</span>
+</div>
+<div>
+<label class="text-xs text-slate-500 block mb-1">Category</label>
+<span class="text-sm text-white bg-surface-dark-hover px-2 py-1 rounded">Oral Health</span>
+</div>
+<div>
+<label class="text-xs text-slate-500 block mb-1">Severity Level</label>
+<div class="w-full bg-slate-800 rounded-full h-2 mt-1">
+<div class="bg-yellow-500 h-2 rounded-full" style="width: 40%"></div>
+</div>
+<span class="text-xs text-yellow-500 mt-1 block">Moderate</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-5">
+<h4 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4">Tags</h4>
+<div class="flex flex-wrap gap-2">
+<span class="text-xs bg-surface-dark-hover text-slate-300 px-3 py-1.5 rounded-full border border-surface-dark-hover hover:border-primary/50 cursor-pointer transition-colors">#gums</span>
+<span class="text-xs bg-surface-dark-hover text-slate-300 px-3 py-1.5 rounded-full border border-surface-dark-hover hover:border-primary/50 cursor-pointer transition-colors">#inflammation</span>
+<span class="text-xs bg-surface-dark-hover text-slate-300 px-3 py-1.5 rounded-full border border-surface-dark-hover hover:border-primary/50 cursor-pointer transition-colors">#oral_hygiene</span>
+<span class="text-xs bg-surface-dark-hover text-slate-300 px-3 py-1.5 rounded-full border border-surface-dark-hover hover:border-primary/50 cursor-pointer transition-colors">#bacteria</span>
+</div>
+</div>
+<div class="bg-surface-dark border border-surface-dark-hover rounded-xl p-5">
+<h4 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4">Actions</h4>
+<div class="flex flex-col gap-2">
+<button class="w-full text-left px-3 py-2 rounded hover:bg-surface-dark-hover text-slate-300 hover:text-white text-sm transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                                Share Internal Link
+                            </button>
+<button class="w-full text-left px-3 py-2 rounded hover:bg-surface-dark-hover text-slate-300 hover:text-white text-sm transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">preview</span>
+                                Preview on Live Site
+                            </button>
+<div class="h-px bg-surface-dark-hover my-1"></div>
+<button class="w-full text-left px-3 py-2 rounded hover:bg-red-500/10 text-red-400 text-sm transition-colors flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                                Delete Disease
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto py-6 text-center text-slate-500 text-sm border-t border-surface-dark-hover">
+                © 2024 Herbal Admin Dashboard. All rights reserved.
+            </footer>
+</div>
+</main>
+
+</body></html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Herbal Wisdom - Remedy Detail</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-dark": "#162e1b", // Slightly lighter than background-dark for cards
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen flex flex-col antialiased selection:bg-primary/30 selection:text-primary">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#234829] px-6 lg:px-10 py-3 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-3 text-slate-900 dark:text-white group hover:opacity-90 transition-opacity" href="#">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined !text-3xl">spa</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Herbal Wisdom</h2>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">Remedies</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">Diseases</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">About Us</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-semibold transition-colors" href="#">Community</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 sm:gap-8">
+<label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full ring-1 ring-slate-200 dark:ring-[#234829] focus-within:ring-primary dark:focus-within:ring-primary transition-all">
+<div class="text-slate-400 dark:text-[#92c99b] flex border-none bg-white dark:bg-[#1a331e] items-center justify-center pl-3 rounded-l-lg">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg rounded-l-none text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-[#1a331e] h-full placeholder:text-slate-400 dark:placeholder:text-[#92c99b]/60 px-3 text-sm font-normal leading-normal" placeholder="Search remedies..." value=""/>
+</div>
+</label>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-[#112214] hover:bg-[#34f553] transition-colors text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Sign In</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex justify-center py-8 px-4 sm:px-6 lg:px-10">
+<div class="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Main Detail (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Hero Header -->
+<div class="flex flex-col gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary ring-1 ring-inset ring-primary/20">
+                            Medicinal Herb
+                        </span>
+<span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-white/10 px-2.5 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+                            Asteraceae Family
+                        </span>
+</div>
+<h1 class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+                        Echinacea Purpurea
+                    </h1>
+<p class="text-xl text-primary font-medium italic">
+                        Common Name: Purple Coneflower
+                    </p>
+<!-- Featured Image -->
+<div class="relative w-full aspect-video rounded-xl overflow-hidden mt-2 group shadow-lg shadow-black/20">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent z-10"></div>
+<img alt="Close up of purple echinacea flower in a garden" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close up of purple echinacea flower in a garden" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFGFUejMEGd69MjO5dH0QsXCz8gYPEAl5Uz7TYGpEmY0UeDyaqbnzCjqgUh_ZFonFyk_VRDausRqbtd2G2vW8GP6eCOERsx_T5S_aaxMZHY7tZkg3_VQ-ApDjFbMoqQKzISmg6AGOwiuPWE46UgmwaD6WYV4L3UVtB96VUdtTH-tXnsLMQ578zJOAziRgoxdnt0lYWLvIznTrlOkgIvMQD1IHa0bp_iBsXKQTwPbA9xt9PakSAwET9CuRXoPyh2yY5-ColMZ-CspE"/>
+<div class="absolute bottom-4 left-4 z-20 flex gap-2">
+<button class="flex items-center gap-2 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+                                Save
+                             </button>
+<button class="flex items-center gap-2 bg-white/20 hover:bg-white/30 backdrop-blur-md text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                                Share
+                             </button>
+</div>
+</div>
+</div>
+<!-- Tabs (Visual only for layout) -->
+<div class="border-b border-slate-200 dark:border-white/10">
+<nav aria-label="Tabs" class="-mb-px flex space-x-8 overflow-x-auto">
+<a class="border-primary text-primary whitespace-nowrap border-b-2 py-4 px-1 text-sm font-bold" href="#">
+                            Overview
+                        </a>
+<a class="border-transparent text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:text-slate-700 dark:hover:text-slate-200 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium" href="#">
+                            Research
+                        </a>
+<a class="border-transparent text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:text-slate-700 dark:hover:text-slate-200 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium" href="#">
+                            Interactions
+                        </a>
+<a class="border-transparent text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:text-slate-700 dark:hover:text-slate-200 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium" href="#">
+                            Reviews
+                        </a>
+</nav>
+</div>
+<!-- Content Sections -->
+<div class="space-y-10">
+<!-- Description -->
+<section>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                            Description
+                        </h3>
+<div class="prose prose-slate dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 leading-relaxed">
+<p class="mb-4">
+                                Echinacea purpurea is a flowering plant in the sunflower family that is native to North America. It is one of the most popular herbs worldwide, traditionally used by Indigenous peoples of the Great Plains for various ailments. Today, it is best known as an over-the-counter herbal remedy for the common cold or flu.
+                            </p>
+<p>
+                                The plant contains a complex mix of active substances, some of which are thought to be antimicrobial, while others are believed to exert an effect on the human immune system. All parts of the plant, including the roots, leaves, and flowers, are used in herbal medicine preparations.
+                            </p>
+</div>
+</section>
+<!-- Preparation -->
+<section class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-slate-200 dark:border-white/5 shadow-sm">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">skillet</span>
+                            How to Prepare
+                        </h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex-none flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary font-bold text-sm">1</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-lg">Gather Ingredients</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm mt-1">1 teaspoon of dried Echinacea root or leaves (or 2 teaspoons fresh), and 1 cup of boiling water.</p>
+</div>
+</div>
+<div class="w-px h-6 bg-slate-200 dark:bg-white/10 ml-4"></div>
+<div class="flex gap-4">
+<div class="flex-none flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary font-bold text-sm">2</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-lg">Steep</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm mt-1">Pour boiling water over the herb. Cover and steep for 10-15 minutes to extract the beneficial compounds.</p>
+</div>
+</div>
+<div class="w-px h-6 bg-slate-200 dark:bg-white/10 ml-4"></div>
+<div class="flex gap-4">
+<div class="flex-none flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary font-bold text-sm">3</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white text-lg">Strain &amp; Serve</h4>
+<p class="text-slate-600 dark:text-slate-400 text-sm mt-1">Strain the tea into a cup. You may add honey or lemon to taste. Drink warm.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Usage Instructions -->
+<section>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">medication</span>
+                            Usage Instructions
+                        </h3>
+<div class="grid sm:grid-cols-2 gap-4">
+<div class="bg-slate-100 dark:bg-white/5 p-5 rounded-lg border border-slate-200 dark:border-white/5">
+<h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm uppercase tracking-wider">Dosage</h4>
+<p class="text-slate-600 dark:text-slate-300">Drink 1 cup of tea, up to 3 times daily. For tinctures, follow the manufacturer's label, typically 2-3ml three times a day.</p>
+</div>
+<div class="bg-slate-100 dark:bg-white/5 p-5 rounded-lg border border-slate-200 dark:border-white/5">
+<h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm uppercase tracking-wider">Duration</h4>
+<p class="text-slate-600 dark:text-slate-300">It is recommended to use Echinacea for short durations, typically 1-2 weeks at the onset of symptoms, rather than continuously.</p>
+</div>
+</div>
+</section>
+<!-- Related Diseases -->
+<section>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">healing</span>
+                            Treats Conditions
+                        </h3>
+<div class="flex flex-wrap gap-3">
+<a class="group flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-200 dark:bg-[#234829] hover:bg-primary/20 dark:hover:bg-primary/20 transition-all border border-transparent hover:border-primary/50" href="#">
+<span class="text-slate-900 dark:text-white font-medium text-sm">Common Cold</span>
+<span class="material-symbols-outlined text-[16px] text-slate-500 dark:text-[#92c99b] group-hover:text-primary">arrow_forward</span>
+</a>
+<a class="group flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-200 dark:bg-[#234829] hover:bg-primary/20 dark:hover:bg-primary/20 transition-all border border-transparent hover:border-primary/50" href="#">
+<span class="text-slate-900 dark:text-white font-medium text-sm">Influenza (Flu)</span>
+<span class="material-symbols-outlined text-[16px] text-slate-500 dark:text-[#92c99b] group-hover:text-primary">arrow_forward</span>
+</a>
+<a class="group flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-200 dark:bg-[#234829] hover:bg-primary/20 dark:hover:bg-primary/20 transition-all border border-transparent hover:border-primary/50" href="#">
+<span class="text-slate-900 dark:text-white font-medium text-sm">Sore Throat</span>
+<span class="material-symbols-outlined text-[16px] text-slate-500 dark:text-[#92c99b] group-hover:text-primary">arrow_forward</span>
+</a>
+<a class="group flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-200 dark:bg-[#234829] hover:bg-primary/20 dark:hover:bg-primary/20 transition-all border border-transparent hover:border-primary/50" href="#">
+<span class="text-slate-900 dark:text-white font-medium text-sm">Upper Respiratory Infection</span>
+<span class="material-symbols-outlined text-[16px] text-slate-500 dark:text-[#92c99b] group-hover:text-primary">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+</div>
+<!-- Right Column: Sidebar (4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-8">
+<!-- Safety Precautions Card -->
+<div class="bg-red-50 dark:bg-red-900/10 rounded-xl p-6 border border-red-100 dark:border-red-900/30 sticky top-24">
+<div class="flex items-center gap-3 mb-4 text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined">warning</span>
+<h3 class="text-lg font-bold uppercase tracking-wide">Safety Precautions</h3>
+</div>
+<ul class="space-y-3 text-sm text-slate-700 dark:text-red-100/80">
+<li class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] mt-0.5 shrink-0">check_circle</span>
+<span>Consult a physician if you are pregnant or breastfeeding before use.</span>
+</li>
+<li class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] mt-0.5 shrink-0">check_circle</span>
+<span>May cause allergic reactions in people sensitive to ragweed, marigolds, or daisies.</span>
+</li>
+<li class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-[18px] mt-0.5 shrink-0">check_circle</span>
+<span>Do not use if you have an autoimmune disorder (e.g., lupus, rheumatoid arthritis).</span>
+</li>
+</ul>
+<div class="mt-6 pt-4 border-t border-red-200 dark:border-red-900/30">
+<p class="text-xs text-red-800 dark:text-red-300/60 leading-tight">
+<strong>Medical Disclaimer:</strong> This content is for informational purposes only and is not a substitute for professional medical advice.
+                        </p>
+</div>
+</div>
+<!-- Related Herbs -->
+<div class="bg-white dark:bg-surface-dark rounded-xl p-6 border border-slate-200 dark:border-white/5">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Related Herbs</h3>
+<div class="flex flex-col gap-4">
+<!-- Item 1 -->
+<a class="group flex gap-3 items-center p-2 -mx-2 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors" href="#">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-slate-200">
+<img alt="Close up of elderberries" class="w-full h-full object-cover" data-alt="Close up of elderberries on a branch" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ9NPFN1xyhmYKhbXexx5RIizG9XF1IklEElIppJZlic93XoPv9u5diQ6bcwwZrBmC8Yp99QmPGU1EOQk_h2m3oBipM1gxmG6R0wyzl8gnPm3ZEgXoAMIPhqR6f_vD7DurmQ29cEn4MYCA_eY6rIrxcKPOztyfS5BItT2Z7B9wvlDCpGq25BFem4ALgDQ6GE7NW7jcl8t5DGlDwRkCn4Fai1vRGB-DunzeKWVeyAIvQzFd3cvoaH-aJWlOdVzaP1ixl-0JEivNtS0"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Elderberry</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Sambucus nigra</span>
+<span class="text-xs text-primary mt-1">Immune Support</span>
+</div>
+</a>
+<!-- Item 2 -->
+<a class="group flex gap-3 items-center p-2 -mx-2 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors" href="#">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-slate-200">
+<img alt="Dried goldenseal root" class="w-full h-full object-cover" data-alt="Texture of dried herbal roots" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp6T0K4C4kIuxye-UswaF-7_b9aODnjzQ2QGXkM3NxIXtcOrViSJHy1-bIfZcGCjbf28NyFLyaCUR5XP_2_hcd73hz555dgD4RBpnNJ1JB3EL7oBcIrkNxPUIvOAAmjwc65CbUMFPwRf_fbt-sbXssKBg-tZNlSo7uzEfkkIakIhM4ihR5zsK6CHKnAbrB0vcvO09KA9nql_83rKkUTVl6hWxgSAOc8WFRVCi9QguCUxij5hH7x_DWEyIjJxrVrCDrOnNZgXyo7QU"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Goldenseal</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Hydrastis canadensis</span>
+<span class="text-xs text-primary mt-1">Antimicrobial</span>
+</div>
+</a>
+<!-- Item 3 -->
+<a class="group flex gap-3 items-center p-2 -mx-2 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors" href="#">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-slate-200">
+<img alt="Astragalus root slices" class="w-full h-full object-cover" data-alt="Slices of dried astragalus root" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRhu4G6jbOcaqVvobc5D3l4Bzvl4IARGX1RMYiwrpqM6AqAyzUBlUAGnyS648pKNJrVIqqUasFiXR90KOsbPxRdCCkoL6qUpWr_G6MO-6ZGWIcwlXSlE-q9Rfl6UsF36EwXc9Q9GS8aek2LAj73nw6JvIJd-7fr-AzihB7bk7O0Bk9eKztCvj9QZKosz8l-yRh3H7Yu1VwR91CWR-5VJbrMjWqZNpScUpPta1MrqSIEm4Z5kson4UdGpXwzc4JQKhXIDpf4bZl6u4"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Astragalus</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Astragalus membranaceus</span>
+<span class="text-xs text-primary mt-1">Vitality</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Ad / Promo Spot -->
+<div class="relative overflow-hidden rounded-xl p-6 bg-[#234829]">
+<div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+<div class="relative z-10 flex flex-col gap-3 text-center items-center">
+<span class="material-symbols-outlined text-4xl text-primary">local_florist</span>
+<h3 class="text-white font-bold text-lg">Join the Community</h3>
+<p class="text-white/80 text-sm">Share your own herbal recipes and connect with other enthusiasts.</p>
+<button class="mt-2 w-full py-2 bg-primary text-background-dark font-bold text-sm rounded-lg hover:bg-white hover:text-background-dark transition-colors">Sign Up Free</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0c1a0f] py-12 mt-12">
+<div class="layout-container px-6 lg:px-10 max-w-[1200px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between gap-10">
+<div class="max-w-xs">
+<div class="flex items-center gap-2 text-slate-900 dark:text-white mb-4">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined">spa</span>
+</div>
+<h2 class="text-lg font-bold">Herbal Wisdom</h2>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                        Preserving traditional knowledge for modern wellness. Your trusted source for herbal remedies and natural health education.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-12 md:gap-24">
+<div class="flex flex-col gap-3">
+<h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">Explore</h4>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">Herb Library</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">Disease Index</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">Latest Research</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">Company</h4>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">About Us</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">Contact</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+<div class="border-t border-slate-200 dark:border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400 dark:text-slate-500">
+<p>© 2024 Herbal Wisdom. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#">Terms</a>
+<a class="hover:text-primary" href="#">Disclaimer</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

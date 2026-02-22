@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-primary: #13ec37;
+  --color-primary-50: #edfff1;
+  --color-primary-100: #d5ffe0;
+  --color-primary-200: #aeffc3;
+  --color-primary-300: #6fff96;
+  --color-primary-400: #33f462;
+  --color-primary-500: #13ec37;
+  --color-primary-600: #07b827;
+  --color-primary-700: #0a9022;
+  --color-primary-800: #0e7120;
+  --color-primary-900: #0e5d1e;
+  --color-primary-950: #01340d;
+  --color-dark: #0a0a0a;
+  --color-dark-50: #f6f6f6;
+  --color-dark-100: #e7e7e7;
+  --color-dark-200: #d1d1d1;
+  --color-dark-300: #b0b0b0;
+  --color-dark-400: #888888;
+  --color-dark-500: #6d6d6d;
+  --color-dark-600: #5d5d5d;
+  --color-dark-700: #4f4f4f;
+  --color-dark-800: #454545;
+  --color-dark-900: #3d3d3d;
+  --color-dark-950: #1a1a1a;
+  --color-surface: #111111;
+  --color-surface-light: #1a1a1a;
+  --color-surface-lighter: #222222;
+  --color-surface-border: #2a2a2a;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-surface-border);
+  }
+
+  body {
+    background-color: var(--color-dark);
+    color: var(--color-dark-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #ffffff;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(26, 26, 26, 0.8),
+      rgba(17, 17, 17, 0.6)
+    );
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-surface-border);
+    border-radius: 8px;
+  }
+
+  .glow-green {
+    box-shadow:
+      0 0 20px rgba(19, 236, 55, 0.15),
+      0 0 60px rgba(19, 236, 55, 0.05);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #13ec37, #6fff96);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-lift {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+}

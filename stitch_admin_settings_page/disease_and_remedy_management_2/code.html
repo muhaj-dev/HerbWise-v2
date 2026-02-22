@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disease and Remedy Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "forest-green": "#1a4025", 
+              "forest-light": "#2d5e3c",
+              "sage": "#8da399",
+              "cream": "#fdfbf7",
+              "background-dark": "#0d1f12",
+              "surface-dark": "#14291a",
+              "accent-gold": "#d4af37",
+            },
+            fontFamily: {
+              "display": ["Playfair Display", "serif"],
+              "body": ["Manrope", "sans-serif"]
+            },
+            backgroundImage: {
+              'botanical-pattern': "url('https://www.transparenttextures.com/patterns/black-linen.png')", 
+            }
+          },
+        },
+      }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1f12; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d5e3c; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a7c59; 
+        }
+        .leaf-bg {
+            background-image: radial-gradient(circle at 100% 0%, rgba(45, 94, 60, 0.15) 0%, transparent 25%), 
+                              radial-gradient(circle at 0% 100%, rgba(45, 94, 60, 0.1) 0%, transparent 25%);
+        }
+    </style>
+</head>
+<body class="bg-[#0f1712] font-body min-h-screen text-slate-200 antialiased overflow-x-hidden selection:bg-forest-light selection:text-white">
+<div class="flex h-screen flex-col lg:flex-row">
+<aside class="hidden lg:flex w-72 flex-col border-r border-white/5 bg-[#0a140d] p-6 relative overflow-hidden">
+<div class="absolute -bottom-10 -right-10 w-40 h-40 opacity-5 pointer-events-none">
+<svg class="w-full h-full text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12,22C12,22 4,16 4,10C4,5 8,2 12,2C16,2 20,5 20,10C20,16 12,22 12,22Z"></path></svg>
+</div>
+<div class="flex items-center gap-3 px-2 mb-12">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-green border border-forest-light/50 text-white shadow-[0_0_15px_rgba(45,94,60,0.4)]">
+<span class="material-symbols-outlined text-xl">spa</span>
+</div>
+<h1 class="text-xl font-display font-semibold tracking-wide text-white">HerbalAdmin</h1>
+</div>
+<nav class="flex flex-1 flex-col gap-2 z-10">
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sage hover:bg-forest-green/30 hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-forest-green text-white shadow-lg shadow-forest-green/20 px-4 py-3 transition-all duration-300 border border-white/5" href="#">
+<span class="material-symbols-outlined fill-1 text-[20px]">coronavirus</span>
+<span class="font-medium">Diseases</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sage hover:bg-forest-green/30 hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">medication_liquid</span>
+<span class="font-medium">Remedies</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-4 py-3 text-sage hover:bg-forest-green/30 hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/5 z-10">
+<div class="rounded-xl bg-surface-dark/50 p-3 border border-white/5 hover:bg-surface-dark transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<img class="h-10 w-10 rounded-full object-cover border border-forest-light" data-alt="Admin user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ9oiJhwahQx6BDpxYsuOndLR1UMvKyNWk6CfWLX0IWADwAblQRM2OCFw3gIs0Py9vh1dyXMOvG311vVPDObJ7-iGcHm6NuYf_gLmXMSETjkbpEn6AhKODYyCIy5zT1_GQY9pc2KsYjnGpPH6KE-Tdh2z9p-03fWMlaEXIJyE14wX-2HJP_edF_H2PijHj1DZXYfWkJ6-zW-LUBSx03N6ascpmRuECAXBtBxDH9vYydLkvt9-ckSVGvCQufF84mMgsLXCjwPLtfhM"/>
+<div>
+<p class="text-sm font-semibold text-white font-display">Dr. Green</p>
+<p class="text-xs text-sage">Super Admin</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-y-auto leaf-bg relative">
+<div class="absolute top-0 right-0 w-[400px] h-[400px] opacity-[0.03] pointer-events-none rotate-180">
+<svg class="w-full h-full text-forest-light" fill="currentColor" viewBox="0 0 100 100">
+<path d="M50 0 C20 0 0 30 0 60 C0 90 30 100 50 100 C70 100 100 90 100 60 C100 30 80 0 50 0 Z M50 95 C35 95 5 85 5 60 C5 35 25 5 50 5 C75 5 95 35 95 60 C95 85 65 95 50 95 Z"></path>
+<path d="M50 10 C50 10 50 90 50 90" stroke="currentColor" stroke-width="2"></path>
+<path d="M50 30 C30 20 20 40 20 40" fill="none" stroke="currentColor" stroke-width="1"></path>
+<path d="M50 50 C70 40 80 60 80 60" fill="none" stroke="currentColor" stroke-width="1"></path>
+</svg>
+</div>
+<div class="w-full px-6 py-8 md:px-12 z-10">
+<div class="max-w-7xl mx-auto flex flex-col gap-8">
+<div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-sage/70">
+<a class="hover:text-white transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-forest-light">Diseases</span>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+<div class="space-y-2">
+<h2 class="text-4xl md:text-5xl font-display italic text-white leading-tight">Disease <span class="not-italic text-forest-light/80">Registry</span></h2>
+<p class="text-sage max-w-xl text-lg font-light">Curate the knowledge base of ailments and their natural cures.</p>
+</div>
+<button class="group flex items-center gap-3 rounded-full bg-forest-light px-8 py-3 text-white shadow-lg hover:bg-forest-light/90 hover:shadow-forest-light/30 hover:-translate-y-0.5 transition-all duration-300 border border-white/10">
+<span class="material-symbols-outlined text-xl group-hover:rotate-90 transition-transform">add</span>
+<span class="font-medium tracking-wide">Add New Disease</span>
+</button>
+</div>
+<div class="mt-4 rounded-2xl bg-[#142218]/80 backdrop-blur-md border border-white/5 p-5 shadow-xl">
+<div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+<div class="relative w-full lg:max-w-md group">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-sage group-focus-within:text-forest-light transition-colors">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full rounded-xl border border-white/5 bg-[#0a140d] py-3 pl-12 pr-4 text-white placeholder-sage/50 focus:border-forest-light/50 focus:ring-1 focus:ring-forest-light/50 transition-all" placeholder="Search by disease name or category..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 rounded-lg bg-forest-green/40 px-4 py-2 text-sm text-sage hover:bg-forest-green hover:text-white border border-transparent hover:border-white/10 transition-all">
+<span>Category: All</span>
+<span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 rounded-lg bg-[#0a140d] px-4 py-2 text-sm text-sage hover:text-white border border-white/5 hover:border-forest-light/40 transition-all">
+<span>Status</span>
+<span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 rounded-lg bg-[#0a140d] px-4 py-2 text-sm text-sage hover:text-white border border-white/5 hover:border-forest-light/40 transition-all" title="More Filters">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+</div>
+<div class="rounded-3xl border border-white/5 bg-[#142218]/60 backdrop-blur-sm overflow-hidden shadow-2xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-forest-green/40 text-xs uppercase tracking-widest text-sage/90 border-b border-white/5">
+<th class="px-8 py-5 font-semibold font-display" scope="col">Disease Name</th>
+<th class="px-6 py-5 font-semibold font-display" scope="col">Category</th>
+<th class="px-6 py-5 font-semibold font-display" scope="col">Remedies Linked</th>
+<th class="px-6 py-5 font-semibold font-display" scope="col">Status</th>
+<th class="px-6 py-5 font-semibold font-display text-right" scope="col">Last Modified</th>
+<th class="px-8 py-5 font-semibold font-display text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 text-sm">
+<tr class="group hover:bg-forest-green/20 transition-colors duration-200">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-white/5 shadow-inner bg-[#0f1d14] relative">
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-forest-light/50 text-2xl">eco</span>
+</div>
+<div>
+<div class="font-display font-medium text-lg text-white group-hover:text-forest-light/90 transition-colors">Influenza</div>
+<div class="text-xs text-sage font-mono mt-0.5">#DIS-001</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center rounded-full bg-[#1e3a47]/50 px-3 py-1 text-xs font-medium text-blue-200 ring-1 ring-inset ring-blue-500/20">
+                                                Respiratory
+                                            </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full border-2 border-[#142218] bg-forest-green flex items-center justify-center text-[10px] text-white font-bold shadow-sm" title="Echinacea">Ec</div>
+<div class="h-8 w-8 rounded-full border-2 border-[#142218] bg-forest-light flex items-center justify-center text-[10px] text-white font-bold shadow-sm" title="Ginger">Gi</div>
+</div>
+<span class="text-xs text-sage">+3 others</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+<span class="text-emerald-100/80">Active</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-mono text-sage text-xs">
+                                            Oct 24, 2023
+                                        </td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="rounded-lg p-2 text-sage hover:bg-forest-light/20 hover:text-white transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+<button class="rounded-lg p-2 text-sage hover:bg-red-500/10 hover:text-red-400 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-forest-green/20 transition-colors duration-200">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-white/5 shadow-inner bg-[#0f1d14] relative">
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-orange-800/50 text-2xl">skeleton</span>
+</div>
+<div>
+<div class="font-display font-medium text-lg text-white group-hover:text-forest-light/90 transition-colors">Rheumatoid Arthritis</div>
+<div class="text-xs text-sage font-mono mt-0.5">#DIS-042</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center rounded-full bg-[#472d1e]/50 px-3 py-1 text-xs font-medium text-orange-200 ring-1 ring-inset ring-orange-500/20">
+                                                Inflammatory
+                                            </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full border-2 border-[#142218] bg-forest-green flex items-center justify-center text-[10px] text-white font-bold shadow-sm">Tu</div>
+</div>
+<span class="text-xs text-sage">+5 others</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+<span class="text-emerald-100/80">Active</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-mono text-sage text-xs">
+                                            Oct 20, 2023
+                                        </td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="rounded-lg p-2 text-sage hover:bg-forest-light/20 hover:text-white transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+<button class="rounded-lg p-2 text-sage hover:bg-red-500/10 hover:text-red-400 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-forest-green/20 transition-colors duration-200">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-white/5 shadow-inner bg-[#0f1d14] relative">
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-indigo-800/50 text-2xl">bedtime</span>
+</div>
+<div>
+<div class="font-display font-medium text-lg text-white group-hover:text-forest-light/90 transition-colors">Chronic Insomnia</div>
+<div class="text-xs text-sage font-mono mt-0.5">#DIS-108</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center rounded-full bg-[#361e47]/50 px-3 py-1 text-xs font-medium text-purple-200 ring-1 ring-inset ring-purple-500/20">
+                                                Neurological
+                                            </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full border-2 border-[#142218] bg-forest-green flex items-center justify-center text-[10px] text-white font-bold shadow-sm">Va</div>
+<div class="h-8 w-8 rounded-full border-2 border-[#142218] bg-forest-light flex items-center justify-center text-[10px] text-white font-bold shadow-sm">Ch</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="h-2 w-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></div>
+<span class="text-amber-100/80">Draft</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-mono text-sage text-xs">
+                                            Oct 15, 2023
+                                        </td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="rounded-lg p-2 text-sage hover:bg-forest-light/20 hover:text-white transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+<button class="rounded-lg p-2 text-sage hover:bg-red-500/10 hover:text-red-400 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-forest-green/20 transition-colors duration-200 border-b-0">
+<td class="px-8 py-5">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 flex-shrink-0 overflow-hidden rounded-xl border border-white/5 shadow-inner bg-[#0f1d14] relative">
+<span class="material-symbols-outlined absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-green-800/50 text-2xl">sentiment_satisfied</span>
+</div>
+<div>
+<div class="font-display font-medium text-lg text-white group-hover:text-forest-light/90 transition-colors">Gastritis</div>
+<div class="text-xs text-sage font-mono mt-0.5">#DIS-056</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center rounded-full bg-[#1e4726]/50 px-3 py-1 text-xs font-medium text-green-200 ring-1 ring-inset ring-green-500/20">
+                                                Digestive
+                                            </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full border-2 border-[#142218] bg-forest-green flex items-center justify-center text-[10px] text-white font-bold shadow-sm">Pe</div>
+<div class="h-8 w-8 rounded-full border-2 border-[#142218] bg-forest-light flex items-center justify-center text-[10px] text-white font-bold shadow-sm">Al</div>
+</div>
+<span class="text-xs text-sage">+2 others</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+<span class="text-emerald-100/80">Active</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-mono text-sage text-xs">
+                                            Sep 30, 2023
+                                        </td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+<button class="rounded-lg p-2 text-sage hover:bg-forest-light/20 hover:text-white transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+<button class="rounded-lg p-2 text-sage hover:bg-red-500/10 hover:text-red-400 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-between border-t border-white/5 bg-[#142218]/40 px-8 py-4 backdrop-blur-sm">
+<div class="text-sm text-sage mb-4 md:mb-0 font-medium">
+                                Showing <span class="text-white">1-4</span> of <span class="text-white">128</span> entries
+                            </div>
+<div class="flex items-center gap-2">
+<button class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/5 bg-transparent text-sage hover:bg-white/5 hover:text-white disabled:opacity-30 transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-lg bg-forest-green border border-forest-light text-white shadow-md font-bold text-sm">1</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/5 bg-transparent text-sage hover:bg-white/5 hover:text-white transition-all text-sm">2</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/5 bg-transparent text-sage hover:bg-white/5 hover:text-white transition-all text-sm">3</button>
+<span class="text-sage px-1">...</span>
+<button class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/5 bg-transparent text-sage hover:bg-white/5 hover:text-white transition-all text-sm">12</button>
+<button class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/5 bg-transparent text-sage hover:bg-white/5 hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
