@@ -1,5 +1,4 @@
 "use client";
-// Client Component: wraps app with TanStack Query and Sonner toast providers
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
